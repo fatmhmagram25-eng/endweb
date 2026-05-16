@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track Your Order | Premium Delivery</title>
+    <meta name="description" content="Track your premium delivery in real-time with our advanced tracking system.">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="background-overlay"></div>
+    
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fas fa-cube"></i>
+            <span>WEBFIRE<span>LOGISTICS</span></span>
+        </div>
+        <div class="nav-links">
+            <a href="#">Home</a>
+            <a href="#" class="active">Tracking</a>
+            <a href="#">Support</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="tracking-header" id="header">
+            <h1>Track Your Order</h1>
+            <p>Enter your tracking number to see the status of your package</p>
+            
+            <div class="search-box">
+                <input type="text" id="orderIdInput" placeholder="Enter Order ID (e.g. #ORD-12345)" value="#ORD-77291">
+                <button id="trackBtn">Track Now</button>
+            </div>
+        </div>
+
+        <div class="tracking-card glass" id="trackingResult">
+            <div class="card-header">
+                <div class="order-id-group">
+                    <span class="label">Order ID</span>
+                    <h2 id="displayOrderId">#ORD-77291</h2>
+                </div>
+                <div class="order-date-group">
+                    <span class="label">Expected Delivery</span>
+                    <p id="displayDate">May 15, 2026</p>
+                </div>
+                <div class="status-badge" id="mainStatus">On the Way</div>
+            </div>
+
+            <div class="stepper">
+                <div class="step completed">
+                    <div class="step-icon">
+                        <i class="fas fa-receipt"></i>
+                    </div>
+                    <div class="step-info">
+                        <h3>Order Placed</h3>
+                        <p>We have received your order</p>
+                        <span class="time">May 12, 09:30 AM</span>
+                    </div>
+                </div>
+
+                <div class="step completed">
+                    <div class="step-icon">
+                        <i class="fas fa-box"></i>
+                    </div>
+                    <div class="step-info">
+                        <h3>Processing</h3>
+                        <p>Your order is being prepared for shipment</p>
+                        <span class="time">May 12, 02:15 PM</span>
+                    </div>
+                </div>
+
+                <div class="step active">
+                    <div class="step-icon">
+                        <i class="fas fa-truck-fast"></i>
+                    </div>
+                    <div class="step-info">
+                        <h3>On the Way</h3>
+                        <p>The courier has picked up your package</p>
+                        <span class="time">May 13, 08:45 AM</span>
+                    </div>
+                    <div class="pulse-ring"></div>
+                </div>
+
+                <div class="step">
+                    <div class="step-icon">
+                        <i class="fas fa-house-chimney"></i>
+                    </div>
+                    <div class="step-info">
+                        <h3>Delivered</h3>
+                        <p>Package will be delivered to your address</p>
+                        <span class="time">Expected soon</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="delivery-details">
+                <div class="detail-item">
+                    <i class="fas fa-location-dot"></i>
+                    <div>
+                        <span class="label">Delivery Address</span>
+                        <p id="deliveryAddress">123 Premium St, Modern City, 45678</p>
+                    </div>
+                </div>
+                <button class="map-btn" id="openMapBtn">
+                    <i class="fas fa-map-marked-alt"></i>
+                    View on Map
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
