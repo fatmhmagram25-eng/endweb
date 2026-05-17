@@ -7,7 +7,7 @@ class OrdersScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8F9FA),
+      backgroundColor: const Color.fromARGB(255, 163, 225, 163),
       appBar: AppBar(
         title: const Text(
           "إدارة طلبات العملاء",
@@ -29,7 +29,10 @@ class OrdersScreen extends StatelessWidget {
 
           if (!snapshot.hasData || snapshot.data!.docs.isEmpty) {
             return const Center(
-              child: Text("لا توجد طلبات حالياً", style: TextStyle(fontSize: 18)),
+              child: Text(
+                "لا توجد طلبات حالياً",
+                style: TextStyle(fontSize: 18),
+              ),
             );
           }
 
@@ -85,7 +88,10 @@ class OrdersScreen extends StatelessWidget {
                             const SizedBox(height: 5),
                             Text(
                               "تاريخ الطلب: ${_formatDate(orderData['createdAt'])}",
-                              style: TextStyle(color: Colors.grey[600], fontSize: 12),
+                              style: TextStyle(
+                                color: Colors.grey[600],
+                                fontSize: 12,
+                              ),
                             ),
                           ],
                         ),
@@ -186,7 +192,11 @@ class OrdersScreen extends StatelessWidget {
       ),
       child: Text(
         text,
-        style: TextStyle(color: color, fontSize: 12, fontWeight: FontWeight.bold),
+        style: TextStyle(
+          color: color,
+          fontSize: 12,
+          fontWeight: FontWeight.bold,
+        ),
       ),
     );
   }
@@ -214,17 +224,19 @@ class OrdersScreen extends StatelessWidget {
   }
 
   void _updateStatus(BuildContext context, String orderId, String newStatus) {
-    FirebaseFirestore.instance.collection('orders').doc(orderId).update({
-      'status': newStatus,
-    }).then((_) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text("تم تحديث حالة الطلب إلى $newStatus"),
-          backgroundColor: Colors.indigo,
-          duration: const Duration(seconds: 1),
-        ),
-      );
-    });
+    FirebaseFirestore.instance
+        .collection('orders')
+        .doc(orderId)
+        .update({'status': newStatus})
+        .then((_) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text("تم تحديث حالة الطلب إلى $newStatus"),
+              backgroundColor: Colors.indigo,
+              duration: const Duration(seconds: 1),
+            ),
+          );
+        });
   }
 
   String _formatDate(dynamic timestamp) {
@@ -233,4 +245,3 @@ class OrdersScreen extends StatelessWidget {
     return "${date.day}/${date.month}/${date.year} - ${date.hour}:${date.minute}";
   }
 }
-

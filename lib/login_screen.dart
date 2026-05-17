@@ -15,10 +15,11 @@ class _LoginScreenState extends State<LoginScreen> {
   bool _isLogin = true; // للتبديل بين الدخول والإنشاء
 
   Future<void> _handleAuth() async {
-    if (_emailController.text.trim().isEmpty || _passwordController.text.trim().isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text("يرجى ملء جميع الحقول")),
-      );
+    if (_emailController.text.trim().isEmpty ||
+        _passwordController.text.trim().isEmpty) {
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text("يرجى ملء جميع الحقول")));
       return;
     }
 
@@ -30,44 +31,61 @@ class _LoginScreenState extends State<LoginScreen> {
           email: _emailController.text.trim(),
           password: _passwordController.text.trim(),
         );
+        // هنا الـ StreamBuilder في الـ main سيتكفل بنقله تلقائياً لصفحة المنتجات
       } else {
         // إنشاء حساب جديد (Join)
         await FirebaseAuth.instance.createUserWithEmailAndPassword(
           email: _emailController.text.trim(),
           password: _passwordController.text.trim(),
         );
-        
+
         // تسجيل الخروج فوراً ليعود لصفحة الدخول كما طلب المستخدم
         await FirebaseAuth.instance.signOut();
-        
+
+        // حماية التطبيق من الانهيار في حال تغيرت الواجهة أثناء العمليات الخلفية
+        if (!mounted) return;
+
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text("تم إنشاء الحساب بنجاح! يمكنك الدخول الآن.")),
+          const SnackBar(
+            content: Text("تم إنشاء الحساب بنجاح! يمكنك الدخول الآن."),
+          ),
         );
-        
+
         setState(() {
           _isLogin = true;
           _passwordController.clear(); // مسح الباسورد للأمان
         });
       }
     } catch (e) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text("خطأ: ${e.toString()}")),
-      );
+      if (!mounted) return;
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text("خطأ: ${e.toString()}")));
     }
+
+    if (!mounted) return;
     setState(() => _isLoading = false);
+  }
+
+  @override
+  void dispose() {
+    // تنظيف الـ Controllers من الذاكرة عند إغلاق الصفحة
+    _emailController.dispose();
+    _passwordController.dispose();
+    super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF3F4F6),
+      backgroundColor: const Color.fromARGB(255, 178, 228, 204),
       body: Center(
         child: SingleChildScrollView(
           child: Container(
             width: 400,
             padding: const EdgeInsets.all(32),
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: const Color.fromARGB(255, 159, 174, 199),
               borderRadius: BorderRadius.circular(20),
               boxShadow: [
                 BoxShadow(
@@ -96,7 +114,9 @@ class _LoginScreenState extends State<LoginScreen> {
                 ),
                 const SizedBox(height: 10),
                 Text(
-                  _isLogin ? "مرحباً بك مجدداً في لوحة التحكم" : "انضم إلينا كتاجر جديد",
+                  _isLogin
+                      ? "مرحباً بك مجدداً في لوحة التحكم"
+                      : "انضم إلينا كتاجر جديد",
                   style: TextStyle(color: Colors.grey[600], fontSize: 14),
                 ),
                 const SizedBox(height: 30),
@@ -146,7 +166,10 @@ class _LoginScreenState extends State<LoginScreen> {
                         ),
                         child: Text(
                           _isLogin ? "دخول" : "انضم الآن (Join)",
-                          style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                          style: const TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.bold,
+                          ),
                         ),
                       ),
                 const SizedBox(height: 20),
@@ -157,8 +180,13 @@ class _LoginScreenState extends State<LoginScreen> {
                     });
                   },
                   child: Text(
-                    _isLogin ? "ليس لديك حساب؟ انضم الآن" : "لديك حساب بالفعل؟ سجل دخولك",
-                    style: const TextStyle(color: Colors.indigo, fontWeight: FontWeight.w600),
+                    _isLogin
+                        ? "ليس لديك حساب؟ انضم الآن"
+                        : "لديك حساب بالفعل؟ سجل دخولك",
+                    style: const TextStyle(
+                      color: Colors.indigo,
+                      fontWeight: FontWeight.w600,
+                    ),
                   ),
                 ),
               ],
@@ -169,4 +197,3 @@ class _LoginScreenState extends State<LoginScreen> {
     );
   }
 }
-

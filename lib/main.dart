@@ -9,7 +9,12 @@ import 'firebase_options.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  // 1. تشغيل الفايربيس
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+
+  // 2. السطر السحري: ننتظر الفايربيس ثانية وحدة بس عشان يتأكد هل فيه ايميل مسجل أو لا
+  await FirebaseAuth.instance.authStateChanges().first;
+
   runApp(const MyApp());
 }
 
@@ -22,20 +27,23 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       title: 'Admin Panel',
       theme: ThemeData(primarySwatch: Colors.blue, useMaterial3: true),
-      // هنا نقوم بفحص حالة المستخدم
       home: StreamBuilder<User?>(
         stream: FirebaseAuth.instance.authStateChanges(),
         builder: (context, snapshot) {
+          // 1. حالة التحميل
           if (snapshot.connectionState == ConnectionState.waiting) {
             return const Scaffold(
               body: Center(child: CircularProgressIndicator()),
             );
           }
-          if (snapshot.hasData) {
-            // إذا كان مسجل دخول يذهب للمنتجات
-            return const ProductsScreen();
+
+          // 2. إذا فيه بيانات مستخدم (وهذا اللي ظاهر عندك في الـ Console)
+          if (snapshot.hasData && snapshot.data != null) {
+            print("انتبهي: المستخدم موجود، المفروض تظهر صفحة المنتجات الآن");
+            return const ProductsScreen(); // تأكدي إن اسم الكلاس كذا بالضبط
           }
-          // إذا لم يكن مسجل دخول يذهب لصفحة الدخول
+
+          // 3. إذا ما فيه مستخدم
           return const LoginScreen();
         },
       ),
